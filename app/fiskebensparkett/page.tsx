@@ -12,7 +12,7 @@ import roomImage from "@/public/work/parkettleggingoslo_07.jpg";
 export const metadata = createPageMetadata({
   title: "Fiskebensparkett i Oslo – profesjonell legging | Laskowski Bygg",
   description:
-    "Vi legger fiskebensparkett og fiskebenslaminat i Oslo, Bærum og Asker. Få vurdert produkt, undergulv og leggemønster. Kontakt oss for gratis befaring.",
+    `Vi legger fiskebensparkett og fiskebenslaminat i ${siteConfig.area}. Få vurdert produkt, undergulv og leggemønster.`,
   pathname: "/fiskebensparkett",
   image: {
     url: "/work/parkettleggingoslo_01.jpg",
@@ -65,7 +65,7 @@ export default function FiskebensparkettPage() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="min-w-0">
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight [overflow-wrap:anywhere]">Fiskebensparkett i Oslo – profesjonell legging</h1>
-              <p className="mt-5 text-lg text-gray-600">Et tydelig mønster begynner med gjennomtenkte linjer. {siteConfig.companyName} utfører legging av fiskebensparkett i Oslo, Bærum og Asker, med vekt på planlegging, presise tilpasninger og ryddige avslutninger.</p>
+              <p className="mt-5 text-lg text-gray-600">Et tydelig mønster begynner med gjennomtenkte linjer. {siteConfig.companyName} planlegger retningen på fiskebensparketten og tilpasser mønsteret ved vegger og døråpninger.</p>
               <p className="mt-4 text-gray-600">Skal du legge fiskebensparkett eller laminat i fiskebensmønster? Vi vurderer produktet og undergulvet før vi avtaler hvordan gulvet skal monteres.</p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <Link href="/#kontakt" className="inline-block bg-[#C69C6D] hover:bg-[#B68655] text-white px-6 py-3 rounded-xl transition text-sm">Be om tilbud på fiskebensgulv</Link>
@@ -198,10 +198,10 @@ export default function FiskebensparkettPage() {
         <section aria-labelledby="foresporsel" className="max-w-6xl mx-auto px-6 pb-20">
           <div className="bg-[#F5F3EF] border border-gray-200 rounded-3xl p-6 md:p-10">
             <h2 id="foresporsel" className="text-3xl font-semibold">Planlegger du et fiskebensgulv?</h2>
-            <p className="mt-4 max-w-3xl text-gray-600">Vi tar oppdrag i Oslo, Bærum, Asker og nærliggende områder. Fortell oss omtrent hvor mange kvadratmeter du vil legge, hvor boligen ligger, hvilket materiale du vurderer og om du ønsker tradisjonelt fiskeben eller et annet mønster.</p>
+            <p className="mt-4 max-w-3xl text-gray-600">Vi tar oppdrag i {siteConfig.area}. Fortell oss omtrent hvor mange kvadratmeter du vil legge, hvor boligen ligger, hvilket materiale du vurderer og om du ønsker tradisjonelt fiskeben eller et annet mønster.</p>
             <p className="mt-4 max-w-3xl text-gray-600">Har du bilder av rommet eller det eksisterende gulvet, kan du sende dem på e-post. Oppgi gjerne produktnavn eller lenke til gulvet du vurderer. Det gir et bedre utgangspunkt for befaring og tilbud.</p>
             <div className="mt-8 flex flex-wrap items-center gap-6">
-              <Link href="/#kontakt" className="inline-block bg-[#C69C6D] hover:bg-[#B68655] text-white px-6 py-3 rounded-xl transition text-sm">Avtal gratis befaring</Link>
+              <Link href="/#kontakt" className="inline-block bg-[#C69C6D] hover:bg-[#B68655] text-white px-6 py-3 rounded-xl transition text-sm">Be om tilbud</Link>
               <a href={`mailto:${siteConfig.email}`} className="text-sm underline underline-offset-4">Send bilder på e-post</a>
               <a href={`tel:${siteConfig.phoneE164}`} className="text-sm underline underline-offset-4">Ring {siteConfig.phoneDisplay}</a>
             </div>

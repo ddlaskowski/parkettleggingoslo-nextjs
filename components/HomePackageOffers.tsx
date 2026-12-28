@@ -9,7 +9,7 @@ export default function HomePackageOffers() {
     <section id="parkettpakker" aria-labelledby="home-package-title" className="border-y border-gray-200 bg-[#F5F3EF]">
       <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
         <h2 id="home-package-title" className="text-3xl font-semibold">Parkett med levering og montering</h2>
-        <p className="mt-4 max-w-3xl text-gray-600">To utvalgte gulv. Én samlet pris for parkett, transport helt inn i boligen og profesjonell montering.</p>
+        <p className="mt-4 max-w-3xl text-gray-600">Velg mellom to gulv med levering, innbæring i boligen og montering. For hver pakke gjelder samme pris og vilkår i alle seks kommuner der vi legger gulv.</p>
         <p className="mt-4 text-sm font-medium">Minimum {packageTerms.minimumAreaM2} m². Prisene inkluderer {packageTerms.vatRate * 100} % mva. og nødvendig materialtillegg.</p>
         <div className="mt-8 grid gap-8 md:grid-cols-2">
           {packageProducts.map((product) => {

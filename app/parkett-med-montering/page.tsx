@@ -12,7 +12,7 @@ import { siteConfig } from "@/lib/siteConfig";
 const lowestPrice = Math.min(...packageProducts.map((product) => product.pricePerM2));
 const pageUrl = `${siteConfig.url}/parkett-med-montering`;
 const title = `Parkett med montering i Oslo – fra ${formatPackagePrice(lowestPrice)}/m² | Laskowski Bygg`;
-const description = `Velg mellom to parkettgulv med levering og montering i Oslo, Bærum og Asker. Fra ${formatPackagePrice(lowestPrice)}/m² inkl. mva. Minimum ${packageTerms.minimumAreaM2} m². Beregn pris og be om tilbud.`;
+const description = `Parkett med levering, innbæring og montering i ${siteConfig.area}. Fra ${formatPackagePrice(lowestPrice)}/m² inkl. mva. Minimum ${packageTerms.minimumAreaM2} m².`;
 
 export const metadata = createPageMetadata({ title, description, pathname: "/parkett-med-montering" });
 
@@ -40,8 +40,8 @@ export default function PackagePage() {
         <div className="max-w-4xl">
           <p className="mb-4 text-sm font-medium text-[#805B36]">Gulv, levering og håndverk i én pakke</p>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight">Parkett levert og montert – fra {formatPackagePrice(lowestPrice)}/m²</h1>
-          <p className="mt-6 max-w-3xl text-lg text-gray-600">Velg mellom to utvalgte parkettgulv. Vi ordner materialer, transport helt inn i boligen og profesjonell montering i {packageTerms.serviceAreas.join(", ").replace(", Asker", " og Asker")}.</p>
-          <p className="mt-5 font-medium">Minimum {packageTerms.minimumAreaM2} m² · Prisene inkluderer 25 % mva.</p>
+          <p className="mt-6 max-w-3xl text-lg text-gray-600">Vi leverer og monterer begge gulvpakkene i {siteConfig.area}. Du betaler samme kvadratmeterpris for pakken du velger, uansett hvilken av de seks kommunene du bor i. Vi bærer gulvet helt inn i boligen.</p>
+          <p className="mt-5 font-medium">Minimum {packageTerms.minimumAreaM2} m² · Kun hele kvadratmeter · Prisene inkluderer {packageTerms.vatRate * 100} % mva.</p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link href="#produkter" className="inline-flex min-h-11 items-center rounded-xl bg-[#C69C6D] px-6 py-3 text-sm text-[#1E1E1E] hover:bg-[#B68655]">Velg parkett og beregn pris</Link>
             <Link href="#inkludert" className="inline-flex min-h-11 items-center rounded-xl border border-gray-300 px-6 py-3 text-sm hover:border-gray-500">Se hva som er inkludert</Link>

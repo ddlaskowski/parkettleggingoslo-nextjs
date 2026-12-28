@@ -10,11 +10,13 @@ export default function Footer() {
         <div>
           <div className="text-lg font-semibold">{siteConfig.siteName}</div>
           <p className="mt-3 text-sm text-gray-600 max-w-sm">
-            Profesjonell parkettlegging i {siteConfig.area}. Gratis befaring og ryddig tilbud.
+            Vi legger gulvet du har kjøpt, eller leverer og monterer en av våre gulvpakker.
           </p>
           <nav aria-label="Bunnmeny" className="mt-4 flex flex-wrap gap-x-4 gap-y-3 text-sm text-gray-700">
             <Link href="/gulvlegging" className="underline underline-offset-4 hover:text-black">Gulvlegging</Link>
             <Link href="/fiskebensparkett" className="underline underline-offset-4 hover:text-black">Fiskebensparkett</Link>
+            <Link href="/parkett-med-montering" className="underline underline-offset-4 hover:text-black">Gulvpakker</Link>
+            <Link href="/gulvlegging#omrade" className="underline underline-offset-4 hover:text-black">Hvor legger vi gulv?</Link>
             {navigationItems.map((item) => (
               <Link key={item.href} href={item.href} className="underline underline-offset-4 hover:text-black">
                 {item.label}
@@ -46,7 +48,7 @@ export default function Footer() {
                 {siteConfig.email}
               </a>
             </div>
-            <div className="text-gray-600">{siteConfig.area}</div>
+            <p className="text-gray-600">Vi legger gulv i {siteConfig.area}.</p>
           </div>
         </div>
 

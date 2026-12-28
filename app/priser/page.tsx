@@ -2,12 +2,13 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import HomeClient from "@/components/HomeClient";
 import { createPageMetadata } from "@/lib/metadata";
+import { siteConfig } from "@/lib/siteConfig";
 import styles from "./pricing.module.css";
 
 export const metadata = createPageMetadata({
   title: "Pris på gulvlegging og parkettlegging | Laskowski Bygg",
   description:
-    "Beregn veiledende pris på parkettlegging, laminat, vinyl og fiskebensparkett i Oslo, Bærum og Asker. Se hva som påvirker prisen og be om tilbud.",
+    `Beregn arbeidspris for parkett, laminat, klikkvinyl og fiskebensparkett i ${siteConfig.area}. Velg areal, mønster og tilvalg.`,
   pathname: "/priser",
 });
 
@@ -23,7 +24,7 @@ const factors = [
 
 const questions = [
   { question: "Hva koster det å legge parkett per m²?", answer: "Det avhenger av om parketten skal klikkes eller limes, arealet, mønsteret og valgte tilvalg. Bruk kalkulatoren med din kombinasjon for å se et arbeidsestimat. Den viste satsen per m² kan avvike fra totalpris delt på areal når minimumsjobb eller avfallshåndtering inngår." },
-  { question: "Hvordan får jeg pris fra en gulvlegger i Oslo?", answer: "Velg gulvtype, areal, mønster og aktuelle tilvalg, og trykk «Send forespørsel» under estimatet. Valgene og beregnede beløp fylles inn i kontaktskjemaet nedenfor. Legg til sted og opplysninger om rommene før du sender. Vi vurderer prosjektet og avklarer endelig pris etter befaring i Oslo, Bærum, Asker eller nærliggende områder." },
+  { question: "Hvordan får jeg et tilbud fra en gulvlegger?", answer: "Velg gulvtype, areal, mønster og aktuelle tilvalg, og trykk «Send forespørsel» under estimatet. Valgene og beregnede beløp fylles inn i kontaktskjemaet nedenfor. Legg til sted og opplysninger om rommene før du sender. Vi vurderer prosjektet og avklarer endelig pris etter befaring." },
   { question: "Er fiskebensparkett dyrere å legge enn rett parkett?", answer: "Med samme gulvtype, areal og tilvalg beregner kalkulatoren et mønstertillegg for fiskeben. Totalforskjellen kan påvirkes av minimumsjobb. Startlinjer, mønsterkontroll og flere tilpasninger kan kreve mer arbeid enn rett legging. Velg Fiskeben for å se estimatet for din kombinasjon." },
   { question: "Er montering av gulvlister inkludert i prisen?", answer: "Bare dersom du velger «Gulvlister (montering)». Dette er en forenklet beregning per m² gulvareal, ikke en oppmåling av løpemeter list. Materialer og ønsket etterarbeid må avklares i tilbudet; kalkulatoren beskriver arbeidspriser." },
   { question: "Hva koster det å fjerne gammelt gulv og kjøre bort avfallet?", answer: "Velg «Fjerning av gammelt gulv» for å ta med riving i beregningen. Kontroller deretter alternativet for avfallshåndtering. Riving og bortkjøring er ulike deler av oppdraget. Du kan også velge håndtering av gammelt gulv dersom du demonterer selv. Faktisk omfang avklares før endelig pris." },
@@ -47,7 +48,7 @@ export default function PricingPage() {
           <div className="max-w-3xl">
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight">Pris på gulvlegging og parkettlegging</h1>
             <p className="mt-5 text-lg text-gray-600">Hva vil det koste å legge nytt gulv? Gulvmateriale, leggemønster, areal, undergulv og avsluttende arbeid påvirker prisen. Her kan du beregne en veiledende arbeidspris og sende valgene dine til Laskowski Bygg.</p>
-            <p className="mt-4 text-gray-600">Vi utfører gulvlegging i Oslo, Bærum, Asker og omegn. Et estimat gir et utgangspunkt for samtalen; endelig pris og arbeidsomfang avtales etter gratis befaring.</p>
+            <p className="mt-4 text-gray-600">Vi utfører gulvlegging i {siteConfig.area}. Vi avtaler endelig pris og arbeidsomfang etter befaring.</p>
             <div className="mt-6 border-l-2 border-[#C69C6D] pl-4">
               <p className="text-sm text-gray-600">Kalkulatoren nedenfor beregner arbeidspris. Ønsker du også gulvmateriale og levering med innbæring, kan du velge en av våre komplette gulvpakker.</p>
               <Link href="/parkett-med-montering" className="mt-2 inline-flex min-h-11 items-center text-sm text-[#805B36] underline underline-offset-4">Se pakker med parkett, levering og montering</Link>

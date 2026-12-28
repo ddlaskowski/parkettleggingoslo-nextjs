@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import test from "node:test";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
 
 const require = createRequire(import.meta.url);
@@ -16,6 +18,7 @@ function load(file, overrides = {}) {
   const resolve = (name) => {
     if (name in overrides) return overrides[name];
     if (name === "./packageProducts") return load("lib/packageProducts.ts");
+    if (name === "@/lib/formatPriceNumber") return load("lib/formatPriceNumber.ts");
     if (name === "@/lib/siteConfig") return load("lib/siteConfig.ts");
     return require(name);
   };
@@ -155,6 +158,26 @@ test("legacy installation prefill, message payload and analytics stay compatible
   assert.deepEqual(form.events, [["contact_submit_success"]]);
 });
 
+test("labour prices use Norwegian digit grouping without adding currency or forcing whole kroner", () => {
+  const { formatPriceNumber } = load("lib/formatPriceNumber.ts");
+  assert.equal(formatPriceNumber(0), "0");
+  assert.equal(formatPriceNumber(999), "999");
+  assert.equal(formatPriceNumber(5000), "5\u00a0000");
+  assert.equal(formatPriceNumber(11813), "11\u00a0813");
+  assert.equal(formatPriceNumber(1234567.5), "1\u00a0234\u00a0567,5");
+});
+
+test("installation calculator includes exact Norwegian minimum and total in server HTML", () => {
+  const Calculator = load("components/PriceCalculator.tsx", {
+    "@/lib/pricingConfig": load("lib/pricingConfig.ts"),
+    "@/lib/track": { track: assert.fail },
+    "./PatternIcons": load("components/PatternIcons.tsx", { react: { default: React } }),
+  }).default;
+  const text = renderToStaticMarkup(React.createElement(Calculator)).replace(/<[^>]+>/g, "");
+  assert.ok(text.includes("Minimumsjobb: 5\u00a0000 kr"));
+  assert.ok(text.includes("Estimert pris11\u00a0813 kr"));
+});
+
 test("existing calculator-to-form callback retains installation details", () => {
   let prefill = "";
   const Component = load("components/HomeClient.tsx", {
@@ -165,6 +188,7 @@ test("existing calculator-to-form callback retains installation details", () => 
   const calculator = nodes(Component({})).find(node => node.type === "PriceCalculator");
   calculator.props.onSendInquiry({ areaM2: 35, floorTypeLabel: "Parkett (limt)", patternLabel: "Fiskeben", patternExtras: ["Ramme"], addOns: ["Lister"], wasteDisposal: "Avfall", estimateTotal: 21000, estimatePerM2: 600, minimumApplied: false, includeVat: true });
   const message = nodes(Component({})).find(node => node.type === "ContactForm").props.prefill.message;
+  assert.ok(message.includes("Estimert pris: 21\u00a0000 kr (inkl. MVA)\nEstimert pris per m²: 600 kr/m²\n"));
   for (const value of ["Parkett (limt)", "35 m²", "Fiskeben", "Ramme", "Lister", "Avfall", "(inkl. MVA)"]) assert.ok(message.includes(value), value);
 });
 

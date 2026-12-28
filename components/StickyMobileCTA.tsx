@@ -1,38 +1,38 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { getNorwegianResponseLine } from "@/lib/responseLine";
 import { siteConfig } from "@/lib/siteConfig";
 import { track } from "@/lib/track";
 
+export function PhoneLink({ children, className }: { children: React.ReactNode; className: string }) {
+  return (
+    <a href={`tel:${siteConfig.phoneE164}`} onClick={() => track("phone_click")} className={className}>
+      {children}
+    </a>
+  );
+}
+
 type StickyMobileCTAProps = {
   contactId?: string;
+  initialResponseLine: string;
 };
 
-export default function StickyMobileCTA({ contactId = "kontakt" }: StickyMobileCTAProps) {
-  const [hiddenBySection, setHiddenBySection] = useState(false);
-  const [showAfterScroll, setShowAfterScroll] = useState(false);
-  const [responseLine, setResponseLine] = useState(() => getNorwegianResponseLine());
-
-useEffect(() => {
-  // odśwież co 5 min (tanie i wystarczy)
-  const id = window.setInterval(() => {
-    setResponseLine(getNorwegianResponseLine());
-  }, 5 * 60 * 1000);
-
+function subscribeToClock(onChange: () => void) {
+  const id = window.setInterval(onChange, 5 * 60 * 1000);
   return () => window.clearInterval(id);
-}, []);
-
-
-  function getNorwegianResponseLine(date = new Date()) {
-  const day = date.getDay(); // 0=Sun ... 6=Sat
-  const hour = date.getHours();
-
-  const isWeekend = day === 0 || day === 6;
-  const isBusinessHours = hour >= 8 && hour < 17; // 08:00–16:59
-
-  if (!isWeekend && isBusinessHours) return "Raskt svar i dag";
-  return "Svar neste arbeidsdag";
 }
+
+export default function StickyMobileCTA({ contactId = "kontakt", initialResponseLine }: StickyMobileCTAProps) {
+  const [hiddenBySection, setHiddenBySection] = useState(false);
+  const [footerVisible, setFooterVisible] = useState(false);
+  const [showAfterScroll, setShowAfterScroll] = useState(false);
+  // Hydrate with the static page's message before checking the visitor's clock.
+  const responseLine = useSyncExternalStore(
+    subscribeToClock,
+    getNorwegianResponseLine,
+    () => initialResponseLine,
+  );
 
   // Krótszy numer na przycisk (bez +47), jeśli chcesz:
   const phoneShort = useMemo(() => {
@@ -67,7 +67,16 @@ useEffect(() => {
     return () => observer.disconnect();
   }, [contactId]);
 
-  const isHidden = hiddenBySection || !showAfterScroll;
+  // Na końcu strony udostępnij także ostatnie linki w stopce.
+  useEffect(() => {
+    const footer = document.querySelector("body > footer");
+    if (!footer) return;
+    const observer = new IntersectionObserver(([entry]) => setFooterVisible(entry.isIntersecting));
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
+
+  const isHidden = hiddenBySection || footerVisible || !showAfterScroll;
 
   function scrollToContact() {
     document.getElementById(contactId)?.scrollIntoView({
@@ -91,13 +100,11 @@ useEffect(() => {
           <div className="rounded-2xl border border-gray-200 bg-white/95 backdrop-blur shadow-lg p-2">
             {/* Układ 60/40: telefon większy */}
             <div className="grid grid-cols-5 gap-2">
-              <a
-                href={`tel:${siteConfig.phoneE164}`}
-                onClick={() => track("phone_click")}
+              <PhoneLink
                 className="col-span-3 inline-flex items-center justify-center rounded-xl bg-[#C69C6D] px-4 py-3 text-sm font-semibold text-white"
               >
                 Ring {phoneShort}
-              </a>
+              </PhoneLink>
 
               <button
                 type="button"
@@ -112,7 +119,7 @@ useEffect(() => {
             </div>
 
             <div className="mt-1 px-1 text-[11px] text-gray-500 text-center">
-                {responseLine} • Oslo / Bærum / Asker
+                {responseLine}
             </div>
           </div>
         </div>

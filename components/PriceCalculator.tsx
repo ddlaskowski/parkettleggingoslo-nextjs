@@ -2,6 +2,7 @@
 
 import { useMemo, useEffect, useRef, useState } from "react";
 import { estimatePrice, pricingConfig } from "@/lib/pricingConfig";
+import { formatPriceNumber } from "@/lib/formatPriceNumber";
 import { siteConfig } from "@/lib/siteConfig";
 import { track } from "@/lib/track";
 import type {
@@ -119,7 +120,7 @@ export default function PriceCalculator({ onSendInquiry }: PriceCalculatorProps)
 
         <div className="text-sm text-gray-600">
           <span className="font-medium text-[#1E1E1E]">{cfg.meta.minimumJob.labelNO}:</span>{" "}
-          {displayPrice(cfg.meta.minimumJob.amount).toLocaleString()} kr
+          {formatPriceNumber(displayPrice(cfg.meta.minimumJob.amount))} kr
         </div>
       </div>
 
@@ -357,7 +358,7 @@ export default function PriceCalculator({ onSendInquiry }: PriceCalculatorProps)
         <div className="text-sm text-gray-500">{cfg.uiTextNO.estimatedLabel}</div>
 
         <div className="mt-2 text-4xl font-semibold">
-          {(includeVat ? result.totalGross : result.totalNet).toLocaleString()} kr
+          {formatPriceNumber(includeVat ? result.totalGross : result.totalNet)} kr
         </div>
 
         <div className="mt-3 text-sm text-gray-600">
@@ -368,13 +369,13 @@ export default function PriceCalculator({ onSendInquiry }: PriceCalculatorProps)
         {result.wasteDisposalNet > 0 && (
           <div className="mt-2 text-xs text-gray-600">
             {result.wasteDisposalLabelNO}:{" "}
-            {(includeVat ? result.wasteDisposalGross : result.wasteDisposalNet).toLocaleString()} kr
+            {formatPriceNumber(includeVat ? result.wasteDisposalGross : result.wasteDisposalNet)} kr
           </div>
         )}
 
         {result.minimumApplied && (
           <div className="mt-2 text-xs text-amber-700">
-            Minimumsjobb ({displayPrice(cfg.meta.minimumJob.amount).toLocaleString()} kr) er brukt.
+            Minimumsjobb ({formatPriceNumber(displayPrice(cfg.meta.minimumJob.amount))} kr) er brukt.
           </div>
         )}
 

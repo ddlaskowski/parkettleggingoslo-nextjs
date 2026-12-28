@@ -25,7 +25,7 @@ export default function FAQ() {
     <section id="faq" className="max-w-6xl mx-auto px-6 py-20">
       <h2 className="text-3xl font-semibold">Ofte stilte spørsmål</h2>
       <p className="mt-3 text-gray-600 max-w-3xl">
-        Her er svar på noen vanlige spørsmål om parkettlegging i Oslo, Bærum og Asker.
+        Her får du svar på spørsmål om priser, forarbeid og montering av gulv.
       </p>
 
       <div className="mt-10 divide-y divide-gray-200 border border-gray-200 rounded-2xl overflow-hidden bg-white">

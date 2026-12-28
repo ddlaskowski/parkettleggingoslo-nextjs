@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { formatPriceNumber } from "@/lib/formatPriceNumber";
 import PriceCalculator from "@/components/PriceCalculator";
 import ContactForm from "@/components/ContactForm";
 
@@ -27,10 +28,10 @@ export default function HomeClient({ explainCalculator = false }: { explainCalcu
                 (p.patternExtras.length ? `Ramme/tillegg: ${p.patternExtras.join(", ")}\n` : "") +
                 `Tilvalg: ${addOnsLine}\n` +
                 `Avfallshåndtering: ${p.wasteDisposal}\n` +
-                `Estimert pris: ${p.estimateTotal.toLocaleString()} kr ${
+                `Estimert pris: ${formatPriceNumber(p.estimateTotal)} kr ${
                   p.includeVat ? "(inkl. MVA)" : "(eks. MVA)"
                 }\n` +
-                `Estimert pris per m²: ${p.estimatePerM2.toLocaleString()} kr/m²\n` +
+                `Estimert pris per m²: ${formatPriceNumber(p.estimatePerM2)} kr/m²\n` +
                 `${minLine}\n\n` +
                 `Adresse/etasje/parkering (valgfritt):`
             );

@@ -11,7 +11,7 @@ export default function Hero() {
           </h1>
 
           <p className="mt-5 text-lg text-gray-600">
-            {siteConfig.companyName} legger parkett, laminat, klikkvinyl og heltre i Oslo, Bærum og Asker. Vi utfører også fiskebensparkett og limte parkettgulv.
+            {siteConfig.companyName} legger parkett, laminat, klikkvinyl og heltre i {siteConfig.area}. Vi legger også fiskebensparkett og limte parkettgulv.
           </p>
 
 

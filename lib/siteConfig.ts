@@ -1,3 +1,14 @@
+export const localAreas = {
+  baerum: { name: "Bærum", href: "/gulvlegging-baerum" },
+  asker: { name: "Asker", href: "/gulvlegging-asker" },
+  lillestrom: { name: "Lillestrøm", href: "/gulvlegging-lillestrom" },
+  lorenskog: { name: "Lørenskog", href: "/gulvlegging-lorenskog" },
+  drammen: { name: "Drammen", href: "/gulvlegging-drammen" },
+} as const;
+
+export type LocalArea = (typeof localAreas)[keyof typeof localAreas];
+export const serviceAreas = ["Oslo", ...Object.values(localAreas).map(({ name }) => name)] as const;
+
 export const siteConfig = {
   siteName: "Parkettlegging Oslo",
   companyName: "Laskowski Bygg",
@@ -9,6 +20,6 @@ export const siteConfig = {
   postalCode: "1344",
   city: "Haslum",
   country: "NO",
-  area: "Oslo, Bærum, Asker og omegn",
+  area: new Intl.ListFormat("nb-NO").format(serviceAreas),
   url: "https://parkettleggingoslo.no",
 } as const;

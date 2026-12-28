@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { siteConfig } from "@/lib/siteConfig";
+import { serviceAreas, siteConfig } from "@/lib/siteConfig";
 import Footer from "@/components/Footer";
+
+const homeDescription = "Parkettlegging og gulvlegging i Oslo. Se utførte prosjekter, beregn arbeidspris eller velg parkett med levering og montering fra Laskowski Bygg.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://parkettleggingoslo.no"),
   title: "Parkettlegging i Oslo – Parkett, fiskeben og gulvlegging",
-  description:
-  "Gulvlegging og parkettlegging i Oslo, Bærum og Asker. Vi legger parkett, laminat og fiskebensparkett. Se prosjekter, beregn pris og be om tilbud.",
+  description: homeDescription,
   keywords: [
     "parkettlegging oslo",
     "legge parkett oslo",
@@ -21,8 +22,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Gulvlegging og parkettlegging i Oslo | Laskowski Bygg",
-    description:
-      "Gulvlegging og parkettlegging i Oslo, Bærum og Asker. Vi legger parkett, laminat og fiskebensparkett. Se prosjekter, beregn pris og be om tilbud.",
+    description: homeDescription,
     url: "https://parkettleggingoslo.no",
     siteName: "Parkettlegging Oslo",
     locale: "nb_NO",
@@ -39,8 +39,7 @@ export const metadata: Metadata = {
    twitter: {
     card: "summary_large_image",
     title: "Gulvlegging og parkettlegging i Oslo | Laskowski Bygg",
-    description:
-      "Gulvlegging og parkettlegging i Oslo, Bærum og Asker. Vi legger parkett, laminat og fiskebensparkett. Se prosjekter, beregn pris og be om tilbud.",
+    description: homeDescription,
     images: ["/og.png"],
   },
 };
@@ -57,7 +56,7 @@ export default function RootLayout({
     url: siteConfig.url,
     telephone: siteConfig.phoneE164,
     email: siteConfig.email,
-    areaServed: ["Oslo", "Bærum", "Asker"].map((name) => ({
+    areaServed: serviceAreas.map((name) => ({
       "@type": "AdministrativeArea",
       name,
     })),

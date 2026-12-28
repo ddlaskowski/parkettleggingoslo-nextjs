@@ -1,15 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
+import ServiceAreaLinks from "@/components/ServiceAreaLinks";
 import TrustStrip from "@/app/TrustStrip";
 import { createPageMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/siteConfig";
 import flooringImage from "@/public/bg_01.jpg";
 
 export const metadata = createPageMetadata({
-  title: "Gulvlegging i Oslo, Bærum og Asker | Laskowski Bygg",
+  title: "Gulvlegging – parkett, laminat, vinyl og heltre | Laskowski Bygg",
   description:
-    "Trenger du gulvlegger i Oslo, Bærum eller Asker? Vi legger parkett, laminat, vinyl, fiskebensparkett og heltre. Kontakt Laskowski Bygg for gratis befaring.",
+    `Vi legger parkett, laminat, klikkvinyl og heltre i ${siteConfig.area}. Få tilbud på gulvlegging, forarbeid og gulvlister.`,
   pathname: "/gulvlegging",
 });
 
@@ -54,12 +55,12 @@ const details = [
 ];
 
 const questions = [
-  { question: "Hva koster gulvlegging i Oslo?", answer: "Arbeidsprisen påvirkes av gulvtype, areal, leggemønster og behovet for forberedelser. Riving, avretting, lister og avfallshåndtering kan også påvirke totalen. Priskalkulatoren på prissiden gir et veiledende estimat for arbeid; endelig pris avtales etter befaring." },
+  { question: "Hva koster gulvlegging?", answer: "Arbeidsprisen påvirkes av gulvtype, areal, leggemønster og behovet for forberedelser. Riving, avretting, lister og avfallshåndtering kan også påvirke totalen. Priskalkulatoren på prissiden gir et veiledende estimat for arbeid; endelig pris avtales etter befaring." },
   { question: "Hvor lang tid bør jeg sette av til nytt gulv?", answer: "Det avhenger av antall rom, tilpasninger, mønster og undergulvets tilstand. Forberedelser og eventuell tørketid kan påvirke fremdriften. Vi avtaler en tidsplan når arbeidsomfanget er avklart, slik at du kan planlegge tømming og bruk av rommene." },
   { question: "Kan dere legge både parkett, laminat og vinyl?", answer: "Ja. Vi utfører parkettlegging med klikk eller lim, laminatlegging og montering av klikkvinyl. Vi legger også fiskebensparkett og heltregulv. Send gjerne navnet på gulvproduktet du vurderer, slik at vi kan avklare monteringen." },
   { question: "Kan dere fjerne det gamle gulvet før legging?", answer: "Fjerning av gammelt gulv kan tas med i oppdraget. Gi beskjed om hva som ligger der i dag, slik at arbeidet kan vurderes på befaring. Bortkjøring og avfallshåndtering avklares separat i tilbudet." },
   { question: "Må undergulvet være helt jevnt?", answer: "Undergulvet må oppfylle kravene til planhet for det valgte gulvet. Det betyr ikke nødvendigvis at hele rommet må være i vater. Ujevnheter må vurderes før montering, og nødvendig avretting avtales før gulvet legges." },
-  { question: "Tar dere gulvoppdrag i både Bærum og Asker?", answer: "Ja, Oslo, Bærum og Asker er en del av området vi betjener. Oppgi hvor boligen ligger og hva du ønsker å få lagt, så avklarer vi befaring og videre planlegging. For nærliggende områder kan du kontakte oss for å avklare oppdraget." },
+  { question: "Legger dere gulv jeg har kjøpt selv?", answer: "Ja. Send oss produktnavn, areal og informasjon om undergulvet. Vi kan vurdere behovet for avretting og gi deg et samlet tilbud på forarbeid, gulvlegging og nye lister." },
 ];
 
 export default function GulvleggingPage() {
@@ -78,13 +79,13 @@ export default function GulvleggingPage() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="min-w-0">
               <h1 className="text-4xl lg:text-5xl font-semibold leading-tight [overflow-wrap:anywhere]">
-                Gulvlegging i Oslo – profesjonell legging av gulv
+                Gulvlegging i leiligheter og hus
               </h1>
               <p className="mt-5 text-lg text-gray-600">
-                Trenger du en gulvlegger i Oslo, Bærum eller Asker? {siteConfig.companyName} utfører gulvlegging og parkettlegging i leiligheter og hus – fra rett legging av klikkgulv til presis tilpasning av fiskebensparkett.
+                {siteConfig.companyName} legger alt fra klikkgulv i rette rader til fiskebensparkett. Vi vurderer undergulvet og planlegger overganger og avslutninger før vi begynner.
               </p>
               <p className="mt-4 text-gray-600">
-                Vi legger vekt på håndverket fra undergulv til siste list. Du får gratis befaring, et ryddig tilbud og en plan for arbeidet som skal utføres.
+                Du kan få et samlet tilbud på å fjerne det gamle gulvet, avrette undergulvet, legge nytt gulv og montere lister.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <Link href="/#kontakt" className="inline-block bg-[#C69C6D] hover:bg-[#B68655] text-white px-6 py-3 rounded-xl transition text-sm">Be om tilbud på gulvlegging</Link>
@@ -155,10 +156,11 @@ export default function GulvleggingPage() {
 
         <section aria-labelledby="omrade" className="bg-[#F5F3EF] border-y border-gray-200">
           <div className="max-w-6xl mx-auto px-6 py-20">
-            <h2 id="omrade" className="text-3xl font-semibold">Gulvlegger for Oslo, Bærum og Asker</h2>
-            <p className="mt-4 max-w-3xl text-gray-600">Vi har base i {siteConfig.city} og tar oppdrag med gulvlegging i Oslo, Bærum, Asker og nærliggende områder. Enten du skal skifte gulv i ett rom eller legge nytt gulv gjennom flere rom, vurderer vi omfanget og forutsetningene sammen med deg.</p>
+            <h2 id="omrade" className="text-3xl font-semibold">Hvor legger vi gulv?</h2>
+            <p className="mt-4 max-w-3xl text-gray-600">Vi har base på {siteConfig.city} i Bærum og legger gulv i seks kommuner. Du kan bestille legging av et gulv du har kjøpt selv, eller velge en gulvpakke med levering og montering.</p>
+            <ServiceAreaLinks />
             <p className="mt-4 max-w-3xl text-gray-600">Send oss omtrent antall kvadratmeter, ønsket gulvtype og hvor boligen ligger. Opplysninger om etasje, adkomst og eksisterende gulv hjelper oss å forberede befaringen.</p>
-            <Link href="/#kontakt" className="inline-block mt-8 bg-[#C69C6D] hover:bg-[#B68655] text-white px-6 py-3 rounded-xl transition text-sm">Avtal gratis befaring</Link>
+            <Link href="/#kontakt" className="inline-block mt-8 bg-[#C69C6D] hover:bg-[#B68655] text-white px-6 py-3 rounded-xl transition text-sm">Be om tilbud</Link>
           </div>
         </section>
 

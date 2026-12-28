@@ -1,7 +1,9 @@
+import { serviceAreas } from "@/lib/siteConfig";
+
 export const packageTerms = {
   minimumAreaM2: 10,
   vatRate: 0.25,
-  serviceAreas: ["Oslo", "Bærum", "Asker"],
+  serviceAreas,
   included: [
     "Valgt gulvmateriale og nødvendig materialtillegg til leggemønsteret",
     "Henting og transport fra leverandør",

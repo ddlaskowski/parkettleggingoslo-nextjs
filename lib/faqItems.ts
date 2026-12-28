@@ -1,3 +1,5 @@
+import { siteConfig } from "@/lib/siteConfig";
+
 type FAQItem = {
   q: string;
   a: string;
@@ -45,8 +47,8 @@ export const FAQ_ITEMS: FAQItem[] = [
     a: "Ja, rommet bør være tomt for møbler før arbeidet starter. Dette gir best og mest effektiv utførelse.",
   },
   {
-    q: "Jobber dere i hele Oslo-området?",
-    a: "Vi jobber i Oslo, Bærum, Asker og nærliggende områder.",
+    q: "Hvor tilbyr dere gulvlegging og gulvpakker?",
+    a: `Vi legger gulv i ${siteConfig.area}. Du kan kjøpe gulvet selv eller velge en av de to gulvpakkene våre. For hver pakke gjelder samme pris og vilkår i alle seks kommuner. Levering og innbæring i boligen er inkludert.`,
   },
   {
     q: "Tilbyr dere gratis befaring?",

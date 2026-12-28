@@ -13,6 +13,7 @@ import TrustStrip from "./TrustStrip";
 import LocalSEO from "./LocalSeo";
 import StickyMobileCTA from "@/components/StickyMobileCTA";
 import { getPublishedProjects } from "@/lib/projects";
+import { getNorwegianResponseLine } from "@/lib/responseLine";
 
 export default function Home() {
   return (
@@ -43,7 +44,7 @@ export default function Home() {
       {/* FAQ */}
       <FAQ />
       {/* Keep the mobile CTA spacer after content instead of above the hero. */}
-      <StickyMobileCTA contactId="kontakt"/>
+      <StickyMobileCTA contactId="kontakt" initialResponseLine={getNorwegianResponseLine()} />
     </main>
   );
 }

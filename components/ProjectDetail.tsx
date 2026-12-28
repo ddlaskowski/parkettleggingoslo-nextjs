@@ -2,10 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import ProjectGallery from "@/components/ProjectGallery";
 import { getProjectCover, projectServiceLinks, type PublishedProject } from "@/lib/projects";
+import { localProjects } from "@/lib/localFlooring";
 import { meisterProjectReferences } from "@/lib/meisterProjectReferences";
 
 export default function ProjectDetail({ project }: { project: PublishedProject }) {
   const cover = getProjectCover(project);
+  const localArea = localProjects.find((entry) => entry.project?.slug === project.slug)?.area;
   const facts = [
     ["Område", project.location], ["Gulvtype", project.floorType],
     ["Mønster", project.pattern], ["Leggemetode", project.installationMethod],
@@ -41,6 +43,11 @@ export default function ProjectDetail({ project }: { project: PublishedProject }
         <div className="mt-10 max-w-3xl">
           <h2 className="text-3xl font-semibold">Om arbeidet</h2>
           {project.description.split(/\n\s*\n/).map((paragraph, index) => <p key={index} className="mt-4 text-gray-600 leading-relaxed [overflow-wrap:anywhere]">{paragraph}</p>)}
+          {localArea && (
+            <Link href={localArea.href} className="mt-4 inline-flex min-h-11 items-center text-sm text-[#805B36] underline underline-offset-4">
+              Les mer om gulvlegging i {localArea.name}
+            </Link>
+          )}
           {hasMeisterPackageLink && <aside className="mt-6 border-l-2 border-[#C69C6D] pl-4">
             <Link href="/parkett-med-montering" className="inline-flex min-h-11 items-center text-sm text-[#805B36] underline underline-offset-4">Se vårt tilbud på Meister fiskebensparkett med levering og montering</Link>
             <p className="mt-2 text-sm text-gray-600">Prosjektet er ikke bekreftet som Classic Oak 08925. Produktet i pakken kan ha en annen farge eller utførelse enn gulvet som er vist her.</p>
